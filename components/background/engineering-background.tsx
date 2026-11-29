@@ -3,7 +3,11 @@
 import React, { useEffect, useRef } from "react";
 import { useBackgroundState } from "@/components/providers/BackgroundStateProvider";
 
-export default function EngineeringBackground() {
+interface EngineeringBackgroundProps {
+  isDark?: boolean;
+}
+
+export default function EngineeringBackground({ isDark = true }: EngineeringBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   
   // Floating glass panels refs
@@ -70,7 +74,6 @@ export default function EngineeringBackground() {
       mouse.y += (mouse.targetY - mouse.y) * 0.055;
 
       const scrollY = scrollYRef.current;
-      const { activeDiagram, workstationMode, searchFocused } = stateRef.current;
 
       // Update Cursor Spotlight position dynamically on the container
       if (containerRef.current) {
@@ -165,55 +168,72 @@ export default function EngineeringBackground() {
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 -z-10 bg-[#000000] overflow-hidden select-none pointer-events-none perspective-[1200px]"
+      className={`absolute inset-0 -z-10 overflow-hidden select-none pointer-events-none perspective-[1200px] transition-colors duration-500 ${
+        isDark ? "bg-[#000000]" : "bg-[#F8FAFC]"
+      }`}
     >
       {/* ----------------------------------------------------
-          LAYER 0: PURPLE ATMOSPHERIC SPOTLIGHTS
+          LAYER 0: ATMOSPHERIC SPOTLIGHTS
           ---------------------------------------------------- */}
-      {/* Massive hero purple spotlight */}
+      {/* Massive hero spotlight */}
       <div
-        className="absolute inset-0 pointer-events-none will-change-transform"
+        className="absolute inset-0 pointer-events-none will-change-transform transition-all duration-500"
         style={{
-          background: `
-            radial-gradient(
-              circle at center,
-              rgba(124, 58, 237, 0.35) 0%,
-              rgba(124, 58, 237, 0.15) 25%,
-              rgba(124, 58, 237, 0.05) 50%,
-              transparent 80%
-            )
-          `,
+          background: isDark
+            ? `radial-gradient(
+                circle at center,
+                rgba(124, 58, 237, 0.35) 0%,
+                rgba(124, 58, 237, 0.15) 25%,
+                rgba(124, 58, 237, 0.05) 50%,
+                transparent 80%
+              )`
+            : `radial-gradient(
+                circle at center,
+                rgba(99, 102, 241, 0.12) 0%,
+                rgba(59, 130, 246, 0.06) 25%,
+                rgba(99, 102, 241, 0.02) 50%,
+                transparent 80%
+              )`,
         }}
         aria-hidden="true"
       />
 
-      {/* Secondary bottom purple glow */}
+      {/* Secondary bottom glow */}
       <div
-        className="absolute inset-0 pointer-events-none will-change-transform"
+        className="absolute inset-0 pointer-events-none will-change-transform transition-all duration-500"
         style={{
-          background: `
-            radial-gradient(
-              circle at bottom center,
-              rgba(168, 85, 247, 0.18) 0%,
-              transparent 70%
-            )
-          `,
+          background: isDark
+            ? `radial-gradient(
+                circle at bottom center,
+                rgba(168, 85, 247, 0.18) 0%,
+                transparent 70%
+              )`
+            : `radial-gradient(
+                circle at bottom center,
+                rgba(147, 197, 253, 0.14) 0%,
+                transparent 70%
+              )`,
         }}
         aria-hidden="true"
       />
 
       {/* Atmospheric depth fog */}
       <div
-        className="absolute inset-0 pointer-events-none will-change-transform"
+        className="absolute inset-0 pointer-events-none will-change-transform transition-all duration-500"
         style={{
-          background: `
-            radial-gradient(
-              ellipse at 30% 40%,
-              rgba(124, 58, 237, 0.04) 0%,
-              rgba(168, 85, 247, 0.03) 30%,
-              transparent 60%
-            )
-          `,
+          background: isDark
+            ? `radial-gradient(
+                ellipse at 30% 40%,
+                rgba(124, 58, 237, 0.04) 0%,
+                rgba(168, 85, 247, 0.03) 30%,
+                transparent 60%
+              )`
+            : `radial-gradient(
+                ellipse at 30% 40%,
+                rgba(99, 102, 241, 0.04) 0%,
+                rgba(147, 197, 253, 0.03) 30%,
+                transparent 60%
+              )`,
         }}
         aria-hidden="true"
       />
@@ -221,51 +241,99 @@ export default function EngineeringBackground() {
       {/* ----------------------------------------------------
           LAYER 1: ANIMATED GRADIENT MESH
           ---------------------------------------------------- */}
-      <div className="absolute inset-0 overflow-hidden opacity-20 mix-blend-screen filter blur-[120px] will-change-transform">
-        {/* Blob 1: Primary Purple */}
+      <div
+        className={`absolute inset-0 overflow-hidden filter blur-[120px] will-change-transform transition-all duration-500 ${
+          isDark
+            ? "opacity-20 mix-blend-screen"
+            : "opacity-35 mix-blend-multiply"
+        }`}
+      >
+        {/* Blob 1 */}
         <div
           ref={blob1Ref}
-          className="absolute -top-1/4 -left-1/4 w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-purple-600 to-violet-700 opacity-60"
+          className={`absolute -top-1/4 -left-1/4 w-[60vw] h-[60vw] rounded-full transition-colors duration-500 ${
+            isDark
+              ? "bg-gradient-to-br from-purple-600 to-violet-700 opacity-60"
+              : "bg-gradient-to-br from-indigo-200 to-purple-200 opacity-50"
+          }`}
         />
-        {/* Blob 2: Secondary Violet */}
+        {/* Blob 2 */}
         <div
           ref={blob2Ref}
-          className="absolute -bottom-1/4 -right-1/4 w-[55vw] h-[55vw] rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 opacity-50"
+          className={`absolute -bottom-1/4 -right-1/4 w-[55vw] h-[55vw] rounded-full transition-colors duration-500 ${
+            isDark
+              ? "bg-gradient-to-br from-violet-600 to-fuchsia-600 opacity-50"
+              : "bg-gradient-to-br from-sky-200 to-blue-200 opacity-45"
+          }`}
         />
-        {/* Blob 3: Accent Purple */}
+        {/* Blob 3 */}
         <div
           ref={blob3Ref}
-          className="absolute top-1/3 left-1/3 w-[45vw] h-[45vw] rounded-full bg-gradient-to-br from-purple-500 to-violet-600 opacity-40"
+          className={`absolute top-1/3 left-1/3 w-[45vw] h-[45vw] rounded-full transition-colors duration-500 ${
+            isDark
+              ? "bg-gradient-to-br from-purple-500 to-violet-600 opacity-40"
+              : "bg-gradient-to-br from-violet-200 to-indigo-200 opacity-40"
+          }`}
         />
       </div>
 
       {/* ----------------------------------------------------
           THE SYSTEM GRID (AI STARTUP KIT GRID NET)
           ---------------------------------------------------- */}
-      <div className="absolute inset-0 opacity-[0.035] bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
+      <div
+        className={`absolute inset-0 bg-[size:60px_60px] pointer-events-none transition-opacity duration-500 ${
+          isDark
+            ? "opacity-[0.035] bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]"
+            : "opacity-[0.45] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
+        }`}
+      />
 
       {/* ----------------------------------------------------
           LAYER 4: AMBIENT DATA HIGHWAYS & LIGHT BEAMS
           ---------------------------------------------------- */}
       {/* Vertical Highway 1 */}
-      <div className="absolute top-0 left-[25vw] w-[1px] h-full bg-white/[0.015] pointer-events-none">
+      <div
+        className={`absolute top-0 left-[25vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
+          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
+        }`}
+      >
         <div
           ref={beamV1Ref}
-          className="absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] bg-gradient-to-b from-transparent via-[#7C3AED]/40 to-transparent"
+          className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
+            isDark
+              ? "bg-gradient-to-b from-transparent via-[#7C3AED]/40 to-transparent"
+              : "bg-gradient-to-b from-transparent via-[#6366f1]/50 to-transparent"
+          }`}
         />
       </div>
       {/* Vertical Highway 2 */}
-      <div className="absolute top-0 left-[75vw] w-[1px] h-full bg-white/[0.015] pointer-events-none">
+      <div
+        className={`absolute top-0 left-[75vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
+          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
+        }`}
+      >
         <div
           ref={beamV2Ref}
-          className="absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] bg-gradient-to-b from-transparent via-[#8b5cf6]/40 to-transparent"
+          className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
+            isDark
+              ? "bg-gradient-to-b from-transparent via-[#8b5cf6]/40 to-transparent"
+              : "bg-gradient-to-b from-transparent via-[#3b82f6]/50 to-transparent"
+          }`}
         />
       </div>
       {/* Horizontal Highway 1 */}
-      <div className="absolute top-[35vh] left-0 w-full h-[1px] bg-white/[0.015] pointer-events-none">
+      <div
+        className={`absolute top-[35vh] left-0 w-full h-[1px] pointer-events-none transition-colors duration-500 ${
+          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
+        }`}
+      >
         <div
           ref={beamH1Ref}
-          className="absolute top-1/2 -translate-y-1/2 w-[80px] h-[3px] bg-gradient-to-r from-transparent via-[#7C3AED]/40 to-transparent"
+          className={`absolute top-1/2 -translate-y-1/2 w-[80px] h-[3px] ${
+            isDark
+              ? "bg-gradient-to-r from-transparent via-[#7C3AED]/40 to-transparent"
+              : "bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent"
+          }`}
         />
       </div>
 
@@ -277,20 +345,30 @@ export default function EngineeringBackground() {
         {/* Panel 1: Hero area top-left */}
         <div
           ref={panel1Ref}
-          className="absolute top-[12vh] left-[5vw] w-[340px] h-[190px] rounded-2xl border border-white/[0.07] bg-slate-900/10 backdrop-blur-[16px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out will-change-transform"
+          className={`absolute top-[12vh] left-[5vw] w-[340px] h-[190px] rounded-2xl backdrop-blur-[16px] transition-all duration-300 ease-out will-change-transform ${
+            isDark
+              ? "border border-white/[0.07] bg-slate-900/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)]"
+              : "border border-slate-900/[0.06] bg-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_12px_36px_rgba(15,23,42,0.05)]"
+          }`}
         >
           {/* Holographic grid sheet */}
-          <div className="absolute inset-0 rounded-2xl opacity-10 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:16px_16px]" />
+          <div
+            className={`absolute inset-0 rounded-2xl bg-[size:16px_16px] ${
+              isDark
+                ? "opacity-10 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]"
+                : "opacity-[0.35] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
+            }`}
+          />
           {/* Corner indicators */}
-          <div className="absolute top-2 left-2 w-1.5 h-1.5 border-t border-l border-white/20" />
-          <div className="absolute top-2 right-2 w-1.5 h-1.5 border-t border-r border-white/20" />
-          <div className="absolute bottom-2 left-2 w-1.5 h-1.5 border-b border-l border-white/20" />
-          <div className="absolute bottom-2 right-2 w-1.5 h-1.5 border-b border-r border-white/20" />
+          <div className={`absolute top-2 left-2 w-1.5 h-1.5 border-t border-l ${isDark ? "border-white/20" : "border-slate-900/20"}`} />
+          <div className={`absolute top-2 right-2 w-1.5 h-1.5 border-t border-r ${isDark ? "border-white/20" : "border-slate-900/20"}`} />
+          <div className={`absolute bottom-2 left-2 w-1.5 h-1.5 border-b border-l ${isDark ? "border-white/20" : "border-slate-900/20"}`} />
+          <div className={`absolute bottom-2 right-2 w-1.5 h-1.5 border-b border-r ${isDark ? "border-white/20" : "border-slate-900/20"}`} />
           {/* Engineering status code */}
-          <div className="absolute bottom-3 left-4 font-mono text-[8px] tracking-wider text-[#7C3AED]/40">
+          <div className={`absolute bottom-3 left-4 font-mono text-[8px] tracking-wider ${isDark ? "text-[#7C3AED]/40" : "text-indigo-600/60"}`}>
             LOC: [ 0x5F11 ] / DEV_CORE: LIVE
           </div>
-          <div className="absolute top-3 right-4 font-mono text-[8px] tracking-wider text-slate-400/40">
+          <div className={`absolute top-3 right-4 font-mono text-[8px] tracking-wider ${isDark ? "text-slate-400/40" : "text-slate-500/60"}`}>
             [ ENGINE_MOD ]
           </div>
         </div>
@@ -298,19 +376,29 @@ export default function EngineeringBackground() {
         {/* Panel 2: Projects area */}
         <div
           ref={panel2Ref}
-          className="absolute top-[52vh] right-[10vw] w-[280px] h-[170px] rounded-2xl border border-white/[0.07] bg-slate-900/10 backdrop-blur-[16px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out will-change-transform"
+          className={`absolute top-[52vh] right-[10vw] w-[280px] h-[170px] rounded-2xl backdrop-blur-[16px] transition-all duration-300 ease-out will-change-transform ${
+            isDark
+              ? "border border-white/[0.07] bg-slate-900/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)]"
+              : "border border-slate-900/[0.06] bg-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_12px_36px_rgba(15,23,42,0.05)]"
+          }`}
         >
-          <div className="absolute inset-0 rounded-2xl opacity-10 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:20px_20px]" />
-          <div className="absolute top-3 left-4 font-mono text-[8px] tracking-wider text-[#7C3AED]/45">
+          <div
+            className={`absolute inset-0 rounded-2xl bg-[size:20px_20px] ${
+              isDark
+                ? "opacity-10 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]"
+                : "opacity-[0.35] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
+            }`}
+          />
+          <div className={`absolute top-3 left-4 font-mono text-[8px] tracking-wider ${isDark ? "text-[#7C3AED]/45" : "text-indigo-600/60"}`}>
             [ ECOSYSTEM_MAP_09 ]
           </div>
           {/* Simplified vector schematic */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-20">
+          <div className={`absolute inset-0 flex items-center justify-center ${isDark ? "opacity-20" : "opacity-35"}`}>
             <svg width="100" height="40" viewBox="0 0 100 40" fill="none">
-              <circle cx="20" cy="20" r="8" stroke="#FFF" strokeWidth="1" />
-              <circle cx="50" cy="20" r="8" stroke="#FFF" strokeWidth="1" />
-              <circle cx="80" cy="20" r="8" stroke="#FFF" strokeWidth="1" />
-              <path d="M28 20 L42 20 M58 20 L72 20" stroke="#FFF" strokeWidth="1" />
+              <circle cx="20" cy="20" r="8" stroke={isDark ? "#FFF" : "#475569"} strokeWidth="1" />
+              <circle cx="50" cy="20" r="8" stroke={isDark ? "#FFF" : "#475569"} strokeWidth="1" />
+              <circle cx="80" cy="20" r="8" stroke={isDark ? "#FFF" : "#475569"} strokeWidth="1" />
+              <path d="M28 20 L42 20 M58 20 L72 20" stroke={isDark ? "#FFF" : "#475569"} strokeWidth="1" />
             </svg>
           </div>
         </div>
@@ -318,13 +406,23 @@ export default function EngineeringBackground() {
         {/* Panel 3: Experience area */}
         <div
           ref={panel3Ref}
-          className="absolute top-[105vh] left-[8vw] w-[320px] h-[190px] rounded-2xl border border-white/[0.07] bg-slate-900/10 backdrop-blur-[16px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out will-change-transform"
+          className={`absolute top-[105vh] left-[8vw] w-[320px] h-[190px] rounded-2xl backdrop-blur-[16px] transition-all duration-300 ease-out will-change-transform ${
+            isDark
+              ? "border border-white/[0.07] bg-slate-900/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_12px_36px_rgba(0,0,0,0.5)]"
+              : "border border-slate-900/[0.06] bg-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_12px_36px_rgba(15,23,42,0.05)]"
+          }`}
         >
-          <div className="absolute inset-0 rounded-2xl opacity-[0.08] bg-[radial-gradient(circle,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:10px_10px]" />
-          <div className="absolute top-4 left-5 font-mono text-[8px] tracking-wider text-[#7C3AED]/40">
+          <div
+            className={`absolute inset-0 rounded-2xl bg-[size:10px_10px] ${
+              isDark
+                ? "opacity-[0.08] bg-[radial-gradient(circle,rgba(255,255,255,0.1)_1px,transparent_1px)]"
+                : "opacity-[0.25] bg-[radial-gradient(circle,rgba(15,23,42,0.08)_1px,transparent_1px)]"
+            }`}
+          />
+          <div className={`absolute top-4 left-5 font-mono text-[8px] tracking-wider ${isDark ? "text-[#7C3AED]/40" : "text-indigo-600/60"}`}>
             // WORKFLOW_TIMELINE
           </div>
-          <div className="absolute bottom-4 left-5 font-mono text-[8px] text-[#7C3AED]/40">
+          <div className={`absolute bottom-4 left-5 font-mono text-[8px] ${isDark ? "text-[#7C3AED]/40" : "text-indigo-600/60"}`}>
             SYSTEM_STATUS: OK
           </div>
         </div>
@@ -332,10 +430,20 @@ export default function EngineeringBackground() {
         {/* Panel 4: Roadmap area */}
         <div
           ref={panel4Ref}
-          className="absolute top-[162vh] right-[10vw] w-[300px] h-[160px] rounded-2xl border border-white/[0.06] bg-slate-900/10 backdrop-blur-[12px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_10px_30px_rgba(0,0,0,0.4)] transition-all duration-300 ease-out will-change-transform"
+          className={`absolute top-[162vh] right-[10vw] w-[300px] h-[160px] rounded-2xl backdrop-blur-[12px] transition-all duration-300 ease-out will-change-transform ${
+            isDark
+              ? "border border-white/[0.06] bg-slate-900/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.07),0_10px_30px_rgba(0,0,0,0.4)]"
+              : "border border-slate-900/[0.06] bg-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_10px_30px_rgba(15,23,42,0.04)]"
+          }`}
         >
-          <div className="absolute inset-0 rounded-2xl opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:16px_16px]" />
-          <div className="absolute top-4 left-5 font-mono text-[8px] tracking-wider text-[#7C3AED]/40">
+          <div
+            className={`absolute inset-0 rounded-2xl bg-[size:16px_16px] ${
+              isDark
+                ? "opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)]"
+                : "opacity-[0.3] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
+            }`}
+          />
+          <div className={`absolute top-4 left-5 font-mono text-[8px] tracking-wider ${isDark ? "text-[#7C3AED]/40" : "text-indigo-600/60"}`}>
             ROADMAP_INDEX_v4
           </div>
         </div>
@@ -346,16 +454,26 @@ export default function EngineeringBackground() {
           LAYER 6: DEPTH FOG & NOISE OVERLAY
           ---------------------------------------------------- */}
       {/* Matte noise texture */}
-      <div className="absolute inset-0 noise-overlay pointer-events-none opacity-[0.012]" />
+      <div className={`absolute inset-0 pointer-events-none ${isDark ? "noise-overlay opacity-[0.012]" : "opacity-[0.006]"}`} />
 
-      {/* Radial vignette fade for deep edge contrast */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,#000000_95%)] pointer-events-none" />
+      {/* Radial vignette fade for edge contrast */}
+      <div
+        className={`absolute inset-0 pointer-events-none transition-all duration-500 ${
+          isDark
+            ? "bg-[radial-gradient(circle_at_center,transparent_35%,#000000_95%)]"
+            : "bg-[radial-gradient(circle_at_center,transparent_55%,rgba(241,245,249,0.7)_95%)]"
+        }`}
+      />
 
       {/* ----------------------------------------------------
           LAYER 5: CURSOR SPOTLIGHT
           ---------------------------------------------------- */}
       <div
-        className="absolute inset-0 pointer-events-none transition-colors duration-500 bg-[radial-gradient(circle_550px_at_var(--mouse-x)_var(--mouse-y),rgba(124,58,237,0.045),transparent_100%)]"
+        className={`absolute inset-0 pointer-events-none transition-colors duration-500 ${
+          isDark
+            ? "bg-[radial-gradient(circle_550px_at_var(--mouse-x)_var(--mouse-y),rgba(124,58,237,0.045),transparent_100%)]"
+            : "bg-[radial-gradient(circle_550px_at_var(--mouse-x)_var(--mouse-y),rgba(99,102,241,0.045),transparent_100%)]"
+        }`}
       />
     </div>
   );
