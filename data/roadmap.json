@@ -1,18 +1,17 @@
 [
   {
-    "role": "Full Stack Developer Intern",
-    "company": "SuperCX Technologies Pvt. Ltd.",
+    "role": "Full Stack Developer",
+    "company": "SuperCX",
     "type": "Internship",
-    "period": "May 2026 – Present",
+    "period": "May 2026 – Jul 2026 · 3 mos",
+    "location": "Bengaluru, Karnataka, India · On-site",
     "badge": "Full-Stack",
     "logo": "/company/supercx-logo.png",
-    "description": "Working as a Full Stack Developer Intern contributing to scalable web systems, frontend/backend engineering, startup product development, and modern software implementation in a fast-paced engineering environment.",
+    "description": "Built and shipped production web + mobile features across the stack: React Native components, Node.js/Express REST APIs, and MongoDB/MySQL data layers, inside a collaborative engineering team.",
     "highlights": [
-      "Building and improving scalable full-stack web applications",
-      "Working across frontend and backend engineering workflows",
-      "Contributing to startup product development",
-      "Collaborating in a hybrid engineering environment",
-      "Improving software architecture and technical problem-solving"
+      "Delivered reusable, responsive frontend components adopted across multiple screens/modules",
+      "Owned API integration and database work spanning both relational (MySQL) and NoSQL (MongoDB) systems",
+      "Participated in the full SDLC — testing, debugging, deployment prep, and performance tuning — via Git-based code review"
     ]
   },
   {

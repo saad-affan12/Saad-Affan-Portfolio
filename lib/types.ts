@@ -47,6 +47,7 @@ export interface RoadmapItem {
   company: string;
   type: string;
   period: string;
+  location?: string;
   badge?: string;
   logo?: string;
   description: string;

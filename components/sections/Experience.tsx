@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, Building2, Sparkles, ArrowRight, Briefcase, Cpu, Camera, Shield, Zap, GraduationCap } from "lucide-react";
+import { Calendar, Building2, Sparkles, ArrowRight, Briefcase, Cpu, Camera, Shield, Zap, GraduationCap, MapPin } from "lucide-react";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { useData } from "@/hooks/useData";
 import { fadeInUp, staggerContainer } from "@/lib/utils";
@@ -69,7 +69,7 @@ export default function Experience() {
 
                   {/* Storytelling Timeline Icon Node */}
                   <div className="absolute left-0 top-5 hidden sm:flex items-center justify-center size-9 rounded-full border border-border bg-card shadow-md z-10 hover:border-accent/40 hover:shadow-[0_0_15px_rgba(99,102,241,0.15)] transition-all duration-300">
-                    {isCurrentRole ? (
+                    {isCurrentRole && item.period?.toLowerCase().includes("present") ? (
                       <span className="relative flex size-full items-center justify-center rounded-full bg-accent/5">
                         <span className="animate-ping absolute inline-flex size-full rounded-full bg-accent/20 opacity-75" />
                         {getTimelineIcon(item)}
@@ -85,28 +85,28 @@ export default function Experience() {
                         <div className="space-y-2 sm:space-y-3 flex-1">
                           <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
                             <h3 className={`font-bold text-foreground ${isCurrentRole ? "text-lg" : "text-base"}`}>{item.role}</h3>
-                            {isCurrentRole && (
+                            {isCurrentRole && item.period?.toLowerCase().includes("present") && (
                               <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-0.5 text-[10px] font-medium text-accent border border-accent/20">
                                 <span className="relative flex size-1.5">
                                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
                                   <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
                                 </span>
-                                Currently Building @ SuperCX
+                                Currently Building @ {item.company}
                               </span>
                             )}
-                            {item.badge && !isCurrentRole && (
+                            {item.badge && (!isCurrentRole || !item.period?.toLowerCase().includes("present")) && (
                               <span className="inline-flex items-center gap-1 rounded-full bg-accent/8 px-2.5 py-0.5 text-[10px] font-medium text-accent border border-accent/10">
                                 <Sparkles size={10} />
                                 {item.badge}
                               </span>
                             )}
-                            {item.type && item.type !== "project" && !isCurrentRole && (
+                            {item.type && item.type !== "project" && (!isCurrentRole || !item.period?.toLowerCase().includes("present")) && (
                               <span className="inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-subtle">
                                 {item.type}
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-4 text-xs text-subtle">
+                          <div className="flex items-center gap-3 sm:gap-4 text-xs text-subtle flex-wrap">
                             <span className="flex items-center gap-2">
                               <Building2 size={12} />
                               {item.logo ? (
@@ -124,6 +124,12 @@ export default function Experience() {
                               <Calendar size={12} />
                               {item.period}
                             </span>
+                            {item.location && (
+                              <span className="flex items-center gap-1.5 text-subtle">
+                                <MapPin size={12} />
+                                {item.location}
+                              </span>
+                            )}
                           </div>
                           <p className="text-sm text-muted-foreground leading-relaxed">
                             {item.description}

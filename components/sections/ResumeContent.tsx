@@ -190,9 +190,17 @@ export default function ResumeContent() {
                       )}
                     </div>
                     <p className="text-xs text-accent/80">{item.company}</p>
-                    <div className="flex items-center gap-2 text-[10px] text-subtle">
-                      <Calendar size={10} />
-                      {item.period}
+                    <div className="flex items-center gap-3 text-[10px] text-subtle flex-wrap">
+                      <span className="flex items-center gap-1 font-mono">
+                        <Calendar size={10} />
+                        {item.period}
+                      </span>
+                      {item.location && (
+                        <span className="flex items-center gap-1">
+                          <MapPin size={10} />
+                          {item.location}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
                       {item.description}
