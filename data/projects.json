@@ -33,7 +33,7 @@
     "problem": "Traditional online voting systems suffer from single points of failure, vulnerable session storage, lack of authorization control, and susceptibility to duplicate votes. This leads to concerns over tampering and lack of auditing capacity.",
     "solution": "Developed an enterprise-grade digital voting platform incorporating JSON Web Tokens (JWT) for secure state management, Role-Based Access Control (RBAC) to segment voters and administrators, and MongoDB-backed lifecycle constraints ensuring exactly-once vote enforcement per citizen.",
     "architectureDescription": "Client sends credentials -> Server validates via JWT -> Database checks previous vote history -> Vote recorded atomically -> Real-time live counts incremented via server aggregation.",
-    "architectureDiagram": "Voter UI ➔ JWT Guard ➔ Express API ➔ MongoDB Transaction Guard",
+    "architectureDiagram": "Voter UI \u2794 JWT Guard \u2794 Express API \u2794 MongoDB Transaction Guard",
     "challenges": "Preventing concurrent request duplicate votes where a single voter fires multiple API calls simultaneously.",
     "learnings": "Implemented unique transaction compound keys and atomic checks at the MongoDB query level rather than application level.",
     "screenshots": [
@@ -59,7 +59,7 @@
     "highlights": [
       "Real-time behavioral pattern analysis (typing, mouse, corrections)",
       "Dynamic UI state adaptation (Calm, Rushed, Stressed, Idle)",
-      "Zero backend — fully client-side with complete privacy",
+      "Zero backend \u2014 fully client-side with complete privacy",
       "Smooth animated transitions between behavioral states"
     ],
     "metrics": [
@@ -76,8 +76,8 @@
     "priority": 2,
     "problem": "Standard user interfaces are static, failing to adapt to user fatigue, stress, or intent. This leads to cognitive load increases and high checkout/form dropout rates.",
     "solution": "Designed a client-side behavioral engine that monitors typing cadence, pointer motion, correction rates, and window activity to adjust layouts in real-time, switching among Calm, Idle, Rushed, and Stressed modes locally without backend tracking.",
-    "architectureDescription": "Input Handlers ➔ Cadence Tracker ➔ State Machine ➔ Framer Motion Theme Adapter",
-    "architectureDiagram": "User Actions ➔ Pointer/Keyboard Monitors ➔ Local State Machine ➔ UI Theme Modifiers",
+    "architectureDescription": "Input Handlers \u2794 Cadence Tracker \u2794 State Machine \u2794 Framer Motion Theme Adapter",
+    "architectureDiagram": "User Actions \u2794 Pointer/Keyboard Monitors \u2794 Local State Machine \u2794 UI Theme Modifiers",
     "challenges": "Analyzing interaction velocity in real-time without introducing main-thread frame drops (FPS lag).",
     "learnings": "Utilized requestAnimationFrame and debounced event handlers to process cursor and keyboard actions asynchronously.",
     "screenshots": [
@@ -121,8 +121,8 @@
     "priority": 3,
     "problem": "Manual attendance tracking in universities and corporate spaces is prone to proxy logging, manual data entry errors, and slow entry queues.",
     "solution": "Created an IoT-based facial recognition attendance terminal integrating an ESP32-CAM for capturing images, OpenCV and Flask for face processing, a CNN for anti-spoofing detection, and auto-export logging to spreadsheets.",
-    "architectureDescription": "ESP32-CAM ➔ HTTP Stream ➔ Flask Server (OpenCV + TensorFlow CNN) ➔ Excel Logging ➔ Hardware LED Feedback",
-    "architectureDiagram": "ESP32-CAM ➔ Flask API Server ➔ OpenCV Detection ➔ Excel Logging & LED/Buzzer Output",
+    "architectureDescription": "ESP32-CAM \u2794 HTTP Stream \u2794 Flask Server (OpenCV + TensorFlow CNN) \u2794 Excel Logging \u2794 Hardware LED Feedback",
+    "architectureDiagram": "ESP32-CAM \u2794 Flask API Server \u2794 OpenCV Detection \u2794 Excel Logging & LED/Buzzer Output",
     "challenges": "Recognizing faces under varying illumination conditions and preventing simple screen-spoofing attacks.",
     "learnings": "Trained a secondary Convolutional Neural Network (CNN) specifically on display screen texture vs. real skin reflection patterns.",
     "screenshots": [
@@ -165,8 +165,8 @@
     "priority": 4,
     "problem": "Early indicators of student depression and academic burnout are hard to track manually. Unstructured datasets make preventive counselor interventions difficult.",
     "solution": "Built a predictive Machine Learning pipeline assessing lifestyle, sleep, study time, and extracurricular stress factors. Optimizes Logistic Regression, SVM with Principal Component Analysis, and XGBoost classifiers.",
-    "architectureDescription": "Raw Academic CSV ➔ Scikit-learn Pipeline ➔ PCA Reduction ➔ XGBoost Model ➔ Stress Level Output",
-    "architectureDiagram": "Dataset Intake ➔ Feature Engineering ➔ PCA Dimension Reduction ➔ XGBoost Model ➔ Prediction Output",
+    "architectureDescription": "Raw Academic CSV \u2794 Scikit-learn Pipeline \u2794 PCA Reduction \u2794 XGBoost Model \u2794 Stress Level Output",
+    "architectureDiagram": "Dataset Intake \u2794 Feature Engineering \u2794 PCA Dimension Reduction \u2794 XGBoost Model \u2794 Prediction Output",
     "challenges": "Handling highly collinear lifestyle survey data that biased standard regression models.",
     "learnings": "Implemented PCA (Principal Component Analysis) to decorrelate features before feeding them into SVM and XGBoost.",
     "screenshots": [
@@ -175,6 +175,239 @@
     "achievements": [
       "Achieved ~85% stress prediction classification accuracy.",
       "Identified top 3 predictive stress drivers: sleep hours, study load, and peer pressure."
+    ]
+  },
+  {
+    "name": "ComFuse",
+    "slug": "comfuse",
+    "date": "2026",
+    "description": "Multimodal AI customer complaint intelligence system fusing grievance text with visual defect evidence (screenshots, photos, receipts). Utilizes a dual-head multitask neural architecture (DistilBERT + ResNet-18) to simultaneously predict Complaint Aspect (6 categories) and Severity (4 intensity tiers).",
+    "tags": [
+      "PyTorch",
+      "Transformers",
+      "FastAPI",
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "DistilBERT",
+      "ResNet-18"
+    ],
+    "highlights": [
+      "Multimodal dual-head neural network fusing DistilBERT text embeddings with ResNet-18 visual representations",
+      "Simultaneous multi-task prediction of Complaint Aspect (6 classes) and Severity (4 tiers)",
+      "FastAPI async backend delivering low-latency in-memory deep learning inference",
+      "Modern React 19 + Vite frontend with real-time image upload and prediction breakdown visualization"
+    ],
+    "metrics": [
+      "Multimodal AI",
+      "DistilBERT + ResNet-18",
+      "Dual-Head Model",
+      "FastAPI + React 19"
+    ],
+    "github": "https://github.com/saad-affan12/ComFuse",
+    "live": null,
+    "image": "/images/projects/comfuse.png",
+    "featured": true,
+    "status": "completed",
+    "priority": 5,
+    "problem": "Customer support teams struggle to classify high-volume tickets that contain both text descriptions and visual evidence (e.g. damaged goods, broken software screens). Text-only models miss critical visual context, causing misrouted or delayed escalations.",
+    "solution": "Engineered a multimodal multitask deep learning pipeline integrating DistilBERT (768-d text representation) and ResNet-18 (512-d visual embeddings) into a concatenated feature fusion layer. The model feeds into two specialized classification heads for aspect routing and priority severity assignment.",
+    "architectureDescription": "React 19 Multipart Form \u2794 FastAPI Endpoint \u2794 In-Memory Multimodal Predictor \u2794 DistilBERT + ResNet-18 Concatenation \u2794 Dual Classification Heads (Aspect & Severity)",
+    "architectureDiagram": "Image \u2794 ResNet-18 (512-d) \u2510\n                          \u251c\u2794 Feature Fusion (1280-d) \u2794 Aspect Head (6) & Severity Head (4)\nText  \u2794 DistilBERT (768-d) \u2518",
+    "challenges": "Mitigating heavy class imbalance across complaint categories while training both vision and language weights without gradient interference.",
+    "learnings": "Implemented balanced subset sampling from Comp4.0 dataset, dynamic loss weighting, and layered freeze-thaw fine-tuning to stabilize multimodal convergence.",
+    "screenshots": [
+      "/images/projects/comfuse.png"
+    ],
+    "achievements": [
+      "Achieved significant accuracy improvements over unimodal (text-only) baseline models.",
+      "Designed decoupled production API architecture serving sub-150ms inference times."
+    ]
+  },
+  {
+    "name": "Reversely Marketplace",
+    "slug": "reversely-marketplace",
+    "date": "2026",
+    "description": "Full-stack hybrid reverse marketplace platform built on the MERN stack. Flips traditional e-commerce by enabling buyers to post custom product/service requests while verified suppliers submit competitive bids in real time, supplemented with standard multi-vendor catalog browsing.",
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB Atlas",
+      "Tailwind CSS",
+      "Vite",
+      "Render"
+    ],
+    "highlights": [
+      "Reverse bidding engine allowing buyers to post RFQs and suppliers to compete with tailored proposals",
+      "Dual-mode architecture supporting both reverse-request procurement and traditional multi-vendor product catalogs",
+      "JWT-authenticated role segmentation for buyers, verified merchants, and platform administrators",
+      "Decoupled production deployment: Frontend hosted on Vercel with RESTful API cluster on Render"
+    ],
+    "metrics": [
+      "MERN Stack",
+      "Reverse Bidding",
+      "Live on Vercel",
+      "MongoDB Atlas"
+    ],
+    "github": "https://github.com/saad-affan12/Reverely-marketplace",
+    "live": "https://reversely-marketplace.vercel.app",
+    "image": "/images/projects/reversely-marketplace.png",
+    "featured": true,
+    "status": "completed",
+    "priority": 6,
+    "problem": "Traditional e-commerce forces buyers to manually browse hundreds of static catalog listings with fixed prices, making custom quotes, bulk procurement, and competitive pricing difficult for buyers and regional suppliers.",
+    "solution": "Developed a reverse-procurement marketplace where buyers publish specific purchase requirements with budgets and deadlines, enabling verified merchants to submit competitive bids with transparent quote comparisons.",
+    "architectureDescription": "React 19 Frontend (Vercel) \u2794 RESTful Express API (Render) \u2794 JWT Verification Guard \u2794 MongoDB Atlas Cloud Cluster",
+    "architectureDiagram": "Buyer RFQ \u2794 Express API \u2794 Real-time Bid Notification \u2794 Supplier Quote Submissions \u2794 Order Finalization",
+    "challenges": "Structuring bidirectional bidding lifecycles while maintaining real-time transaction state consistency across concurrent vendor submissions.",
+    "learnings": "Utilized atomic MongoDB document updates and status-guarded state transitions for bid acceptance and counter-offers.",
+    "screenshots": [
+      "/images/projects/reversely-marketplace.png"
+    ],
+    "achievements": [
+      "Successfully deployed live production web app on Vercel with high-availability API on Render.",
+      "Built comprehensive RBAC system supporting separate buyer dashboards, vendor portals, and admin oversight."
+    ]
+  },
+  {
+    "name": "BazaarOne",
+    "slug": "bazaarone",
+    "date": "2026",
+    "description": "Full-stack, multi-tenant digital marketplace platform engineered to bridge physical neighborhood storefronts with digital consumer markets. Features role-based portals, multi-vendor cart routing, cryptographically verified Razorpay sandbox payments, and Prisma-backed MongoDB persistence.",
+    "tags": [
+      "Next.js 14",
+      "TypeScript",
+      "Express",
+      "Prisma ORM",
+      "MongoDB Atlas",
+      "Tailwind CSS",
+      "Razorpay",
+      "Jest"
+    ],
+    "highlights": [
+      "Multi-vendor cart and split-order checkout routing across multiple independent merchant inventories",
+      "Cryptographically verified payment processing integration using Razorpay webhook HMAC validation",
+      "Three distinct role-based portals for customers, store vendors, and super-administrators",
+      "Comprehensive automated test suite with 80+ passed tests across 17 Jest suites and CI quality gate"
+    ],
+    "metrics": [
+      "Next.js 14",
+      "Prisma ORM",
+      "Multi-Vendor",
+      "Razorpay Payments"
+    ],
+    "github": "https://github.com/saad-affan12/Multi-Vendor-eCommerce",
+    "live": "https://bazaarone.vercel.app/",
+    "image": "/images/projects/bazaarone.jpg",
+    "featured": true,
+    "status": "completed",
+    "priority": 7,
+    "problem": "Local independent storefronts lack the technical infrastructure to sell online, while customers have no unified platform to order from multiple local merchants in a single checkout session.",
+    "solution": "Engineered BazaarOne as an end-to-end multi-tenant marketplace platform with Next.js 14 and Prisma ORM, providing unified customer carts with automated split-order routing to respective vendor fulfillment queues.",
+    "architectureDescription": "Next.js 14 Client \u2794 Express REST Gateway \u2794 Prisma ORM Layer \u2794 MongoDB Atlas \u2794 Razorpay Payment Verification",
+    "architectureDiagram": "Customer Cart \u2794 Split Vendor Routing \u2794 Razorpay HMAC Verification \u2794 Vendor Order Queues",
+    "challenges": "Designing reliable multi-vendor cart checkout where transactions must split across distinct vendors without partial state failures.",
+    "learnings": "Designed Prisma nested relational writes and idempotency keys to ensure zero-loss transaction handling.",
+    "screenshots": [
+      "/images/projects/bazaarone.jpg"
+    ],
+    "achievements": [
+      "Implemented automated testing pipeline with 80+ unit and integration tests across 17 test suites.",
+      "Integrated end-to-end Razorpay payment gateway with cryptographic webhook signature verification."
+    ]
+  },
+  {
+    "name": "n8n AI Invoice Generator",
+    "slug": "n8n-ai-invoice-generator",
+    "date": "2026",
+    "description": "Autonomous AI-assisted invoice automation workflow that transforms structured billing data into production-ready HTML invoices, generates binary PDF/HTML attachments, and handles automated email delivery via secure SMTP protocols.",
+    "tags": [
+      "n8n",
+      "Docker",
+      "TypeScript",
+      "SMTP",
+      "HTML/CSS",
+      "Automation",
+      "Workflow"
+    ],
+    "highlights": [
+      "Automated structured invoice data transformation into polished responsive HTML billing documents",
+      "Dynamic line item calculations, taxes, discounts, and currency formatting",
+      "Automated SMTP email dispatch with binary attachment encoding and delivery confirmation",
+      "Dockerized local-first development stack with clear staging and production deployment pathways"
+    ],
+    "metrics": [
+      "n8n Workflow",
+      "AI Automation",
+      "Dockerized",
+      "SMTP Delivery"
+    ],
+    "github": "https://github.com/saad-affan12/n8n-ai-invoice-generator",
+    "live": null,
+    "image": "/images/projects/n8n-ai-invoice-generator.png",
+    "featured": false,
+    "status": "completed",
+    "priority": 8,
+    "problem": "Manual invoice generation and delivery in small-to-medium businesses consumes hours of administrative time, introduces human calculation errors, and delays customer payment cycles.",
+    "solution": "Constructed a serverless automation pipeline utilizing n8n orchestrations that ingest raw billing records, dynamically compile branded HTML invoices, and dispatch them directly to client inboxes with SMTP confirmation.",
+    "architectureDescription": "Trigger Node \u2794 Billing Data Parsing \u2794 HTML Invoice Generator \u2794 Binary Attachment Assembly \u2794 SMTP Dispatch",
+    "architectureDiagram": "Raw Data \u2794 n8n Orchestrator \u2794 Template Engine \u2794 SMTP Gateway \u2794 Customer Inbox",
+    "challenges": "Ensuring resilient email delivery and attachment handling across diverse email client rendering standards.",
+    "learnings": "Optimized inline email-safe CSS styling and verified multipart MIME structures for consistent invoice rendering.",
+    "screenshots": [
+      "/images/projects/n8n-ai-invoice-generator.png"
+    ],
+    "achievements": [
+      "Reduced manual invoice generation turnaround time from hours to under 3 seconds per transaction.",
+      "Packaged full Docker Compose workflow enabling 1-click self-hosted deployment."
+    ]
+  },
+  {
+    "name": "Rinzo Delivery App",
+    "slug": "rinzo-driver-app",
+    "date": "2026",
+    "description": "On-demand mobile laundry service and driver logistics application built with React Native and Expo. Empowers customers to schedule doorstep pickups and deliveries, select multi-category laundry services, track drivers in real-time, and process seamless mobile payments.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Context API",
+      "Mobile App",
+      "REST APIs",
+      "JWT"
+    ],
+    "highlights": [
+      "Cross-platform mobile application supporting both customer service booking and driver pickup workflows",
+      "Doorstep laundry scheduling with real-time route navigation and pickup slot management",
+      "Built-in camera scanner (expo-camera) for QR-code package verification and item handoff",
+      "Clean mobile UI with custom root navigation, animated tab transitions, and location mapping"
+    ],
+    "metrics": [
+      "React Native",
+      "Expo Mobile",
+      "Logistics App",
+      "Cross-Platform"
+    ],
+    "github": "https://github.com/saad-affan12/rinzo-driver-app",
+    "live": null,
+    "image": "/images/projects/rinzo-driver-app.png",
+    "featured": false,
+    "status": "completed",
+    "priority": 9,
+    "problem": "Traditional laundry and dry-cleaning services lack transparent scheduling, digital tracking, and reliable verification during driver handoffs, leading to lost garments and scheduling friction.",
+    "solution": "Built an on-demand logistics mobile application with React Native (Expo) featuring real-time pickup/delivery slot scheduling, integrated QR scanning for secure package handoffs, and interactive driver tracking.",
+    "architectureDescription": "React Native Expo UI \u2794 Location/Camera Hooks \u2794 Context API State \u2794 RESTful API Gateway \u2794 JWT Auth Layer",
+    "architectureDiagram": "Customer Booking \u2794 Driver Dispatch \u2794 QR Package Scan \u2794 Live Route Transit \u2794 Doorstep Delivery",
+    "challenges": "Optimizing image capture and QR scanning performance across diverse lower-end mobile devices without memory leaks.",
+    "learnings": "Leveraged Expo Camera hooks with asynchronous frame processing to ensure 60 FPS mobile navigation.",
+    "screenshots": [
+      "/images/projects/rinzo-driver-app.png"
+    ],
+    "achievements": [
+      "Engineered cross-platform mobile architecture deploying to both Android and iOS environments.",
+      "Designed comprehensive driver lifecycle including onboarding, order verification, and trip performance metrics."
     ]
   }
 ]
