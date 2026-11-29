@@ -12,7 +12,24 @@ interface CacheEntry {
 }
 
 const memoryStore = new Map<string, CacheEntry>();
-const CACHE_TTL_MS = 10000; // 10 seconds TTL
+const CACHE_TTL_MS = 60000; // 60 seconds TTL
+
+// Circuit breaker for Supabase: if an error occurs, do not attempt to query Supabase for 5 minutes
+let supabaseFailureUntil = 0;
+
+function isSupabaseHealthy(): boolean {
+  if (!supabaseAdmin) return false;
+  if (process.env.NEXT_PHASE === 'phase-production-build') return false;
+  if (Date.now() < supabaseFailureUntil) return false;
+  return true;
+}
+
+function tripSupabaseCircuitBreaker(err?: unknown) {
+  supabaseFailureUntil = Date.now() + 5 * 60 * 1000; // 5 minutes cooldown
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn('[DataStore] Supabase error/timeout, tripped circuit breaker for 5m:', err);
+  }
+}
 
 function isVercel(): boolean {
   return !!process.env.VERCEL;
@@ -25,19 +42,22 @@ export async function readDataFile<T>(key: string): Promise<T | null> {
   }
 
   let fileData: T | null = null;
-  const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build';
 
-  if (supabaseAdmin && !isBuildPhase) {
+  if (isSupabaseHealthy()) {
     try {
-      const { data, error } = await supabaseAdmin
+      const { data, error } = await supabaseAdmin!
         .from('portfolio_data')
         .select('data')
         .eq('key', key)
         .single();
-      if (data && !error) {
+      if (!error && data) {
         fileData = data.data as T;
+      } else if (error) {
+        tripSupabaseCircuitBreaker(error.message);
       }
-    } catch {}
+    } catch (e) {
+      tripSupabaseCircuitBreaker(e);
+    }
   }
 
   if (fileData === null) {
@@ -99,11 +119,46 @@ export async function writeDataFile(key: string, data: unknown): Promise<{ succe
 
 export async function readAllDataFiles(): Promise<Record<string, unknown>> {
   const all: Record<string, unknown> = {};
-  for (const key of Object.keys(DATA_FILES)) {
-    const data = await readDataFile(key);
-    if (data !== null) {
-      all[key] = data;
+
+  // 1. Instantly populate from local filesystem first
+  for (const [key, filename] of Object.entries(DATA_FILES)) {
+    const cached = memoryStore.get(key);
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
+      all[key] = cached.data;
+      continue;
+    }
+
+    const filePath = path.join(DATA_DIR, filename);
+    try {
+      if (fs.existsSync(filePath)) {
+        const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+        all[key] = parsed;
+        memoryStore.set(key, { data: parsed, timestamp: Date.now() });
+      }
+    } catch {}
+  }
+
+  // 2. If Supabase is available and healthy, do ONE single batch query to overlay latest updates
+  if (isSupabaseHealthy()) {
+    try {
+      const { data, error } = await supabaseAdmin!
+        .from('portfolio_data')
+        .select('key, data');
+
+      if (!error && Array.isArray(data)) {
+        for (const row of data) {
+          if (row.key && row.data !== undefined) {
+            all[row.key] = row.data;
+            memoryStore.set(row.key, { data: row.data, timestamp: Date.now() });
+          }
+        }
+      } else if (error) {
+        tripSupabaseCircuitBreaker(error.message);
+      }
+    } catch (e) {
+      tripSupabaseCircuitBreaker(e);
     }
   }
+
   return all;
 }

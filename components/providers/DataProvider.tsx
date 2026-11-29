@@ -23,13 +23,15 @@ export function DataProvider({
   initialData: Partial<DataMap>;
 }) {
   const [data, setData] = useState<Partial<DataMap>>(initialData);
-  const eventSourceRef = useRef<EventSource | null>(null);
   const dataRef = useRef(data);
   dataRef.current = data;
 
   const refreshData = useCallback(async () => {
     try {
-      const res = await fetch('/api/data', { cache: 'no-store' });
+      const res = await fetch('/api/data', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(4000),
+      });
       if (res.ok) {
         const all = await res.json();
         setData(prev => ({ ...prev, ...all }));
@@ -42,31 +44,53 @@ export function DataProvider({
   }, []);
 
   useEffect(() => {
-    refreshData();
     let es: EventSource | null = null;
+    let retryCount = 0;
+    const MAX_RETRIES = 3;
+    let retryTimer: NodeJS.Timeout | null = null;
+    let isUnmounted = false;
 
     const connect = () => {
-      const source = new EventSource('/api/data/sse');
-      source.onmessage = (event) => {
-        try {
-          const { key, data: newData } = JSON.parse(event.data);
-          setData(prev => ({ ...prev, [key]: newData }));
-        } catch {}
-      };
-      source.onerror = () => {
-        source.close();
-        setTimeout(connect, 2000);
-      };
-      es = source;
+      if (isUnmounted || retryCount >= MAX_RETRIES) return;
+
+      try {
+        const source = new EventSource('/api/data/sse');
+        source.onmessage = (event) => {
+          retryCount = 0; // reset on successful message
+          try {
+            const { key, data: newData } = JSON.parse(event.data);
+            if (!isUnmounted) {
+              setData(prev => ({ ...prev, [key]: newData }));
+            }
+          } catch {}
+        };
+
+        source.onerror = () => {
+          source.close();
+          retryCount++;
+          if (retryCount < MAX_RETRIES && !isUnmounted) {
+            // Exponential backoff: 3s, 9s...
+            const delay = Math.pow(3, retryCount) * 1000;
+            retryTimer = setTimeout(connect, delay);
+          }
+        };
+
+        es = source;
+      } catch {
+        retryCount++;
+      }
     };
 
-    connect();
-    eventSourceRef.current = es;
+    // Small delay to prioritize critical render
+    const initialTimer = setTimeout(connect, 1000);
 
     return () => {
+      isUnmounted = true;
+      clearTimeout(initialTimer);
+      if (retryTimer) clearTimeout(retryTimer);
       es?.close();
     };
-  }, [refreshData]);
+  }, []);
 
   return (
     <DataContext.Provider value={{ data, getData, refreshData }}>

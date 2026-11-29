@@ -1,6 +1,6 @@
 import { fetchGitHubProfile, fetchGitHubContributions } from "@/lib/github";
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 import Hero from "@/components/sections/Hero";
 import Skills from "@/components/sections/Skills";
