@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { Calendar, Building2, Sparkles, ArrowRight, Briefcase, Cpu, Camera, Shield, Zap, GraduationCap, MapPin } from "lucide-react";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { useData } from "@/hooks/useData";
@@ -24,6 +25,15 @@ function getTimelineIcon(item: any) {
 export default function Experience() {
   const roadmap = useData('roadmap', []);
   const firstNonProjectIndex = roadmap.findIndex((r) => r.type !== "project");
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.75", "end 0.3"],
+  });
+  const lineHeight = useSpring(useTransform(scrollYProgress, [0, 1], ["0%", "100%"]), {
+    stiffness: 280,
+    damping: 32,
+  });
 
   return (
     <section id="experience" className="py-24 relative">
@@ -34,9 +44,14 @@ export default function Experience() {
           description="Academic projects, club involvement, and hands-on work building real systems."
         />
 
-        <div className="relative mt-14">
-          {/* Timeline Line with Gradient */}
-          <div className="absolute left-[1.125rem] top-0 bottom-0 w-[2px] bg-gradient-to-b from-accent/50 via-indigo-500/30 to-border/10 hidden sm:block" />
+        <div ref={timelineRef} className="relative mt-14">
+          {/* Static Track */}
+          <div className="absolute left-[1.125rem] top-0 bottom-0 w-[2px] bg-border/20 hidden sm:block" />
+          {/* Active Scrubbed Laser Progress Line */}
+          <motion.div
+            style={{ height: lineHeight }}
+            className="absolute left-[1.125rem] top-0 w-[2px] bg-gradient-to-b from-accent via-purple-400 to-pink-500 shadow-[0_0_14px_rgba(124,58,237,0.8)] hidden sm:block origin-top z-0"
+          />
 
           <motion.div
             variants={staggerContainer}

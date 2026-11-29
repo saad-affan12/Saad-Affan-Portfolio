@@ -60,14 +60,15 @@ export default function Projects() {
                   <div
                     onMouseEnter={() => setActiveDiagram(getDiagramKey(project.name))}
                     onMouseLeave={() => setActiveDiagram("default")}
-                    className="group relative bg-card border border-border rounded-xl overflow-hidden h-full transition-colors duration-300"
+                    className="group relative bg-card border border-border rounded-xl overflow-hidden h-full transition-all duration-500 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(124,58,237,0.12)]"
                   >
+                    <div className="absolute -inset-px rounded-xl bg-gradient-to-br from-accent/15 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm pointer-events-none" />
                     <div className="relative w-full aspect-video bg-card overflow-hidden">
                       {project.image ? (
                         <img
                           src={project.image}
                           alt={`${project.name} preview`}
-                          className="absolute inset-0 size-full object-cover"
+                          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                           loading={index < 2 ? "eager" : "lazy"}
                         />
                       ) : (

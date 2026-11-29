@@ -11,10 +11,12 @@ import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import ClientPremiumCursor from "@/components/effects/ClientPremiumCursor";
 import { BackgroundStateProvider } from "@/components/providers/BackgroundStateProvider";
 import SectionRevealObserver from "@/components/effects/SectionRevealObserver";
+import ScrollProgressBar from "@/components/effects/ScrollProgressBar";
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <ScrollProgressBar />
       <InitialLoader />
       <BackgroundStateProvider>
         <SectionRevealObserver />

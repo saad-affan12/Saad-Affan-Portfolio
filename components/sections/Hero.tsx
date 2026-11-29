@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, Download, ChevronDown } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -102,6 +102,10 @@ export default function Hero({
   const [gitProfile, setGitProfile] = useState<GitHubProfile | null>(profile ?? null);
   const [gitContributions, setGitContributions] = useState<ContributionsResponse | null>(contributions ?? null);
 
+  const { scrollY } = useScroll();
+  const heroTextY = useTransform(scrollY, [0, 500], [0, 25]);
+  const heroCardY = useTransform(scrollY, [0, 500], [0, -30]);
+
   // 1. Mount and Fetch GitHub Stats (Runs once)
   useEffect(() => {
     setMounted(true);
@@ -143,7 +147,7 @@ export default function Hero({
           animate="visible"
           className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center"
         >
-          <motion.div variants={fadeInUp} className="lg:col-span-3 space-y-6 order-2 lg:order-1">
+          <motion.div variants={fadeInUp} style={{ y: heroTextY }} className="lg:col-span-3 space-y-6 order-2 lg:order-1">
             <div className="flex justify-center sm:justify-start">
               <HeroStatusBadge />
             </div>
@@ -206,7 +210,7 @@ export default function Hero({
             <StatsRow />
           </motion.div>
 
-          <motion.div variants={scaleIn} className="lg:col-span-2 order-1 lg:order-2">
+          <motion.div variants={scaleIn} style={{ y: heroCardY }} className="lg:col-span-2 order-1 lg:order-2">
             <ProfileCard
               profile={gitProfile}
               contributions={gitContributions}
