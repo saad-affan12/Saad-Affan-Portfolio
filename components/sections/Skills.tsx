@@ -67,8 +67,8 @@ export default function Skills() {
               onClick={() => setActiveCategory(cat.id)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-300 border ${
                 activeCategory === cat.id
-                  ? "bg-white/10 border-white/20 text-white"
-                  : "border-white/10 text-white/60 hover:border-white/20 hover:text-white/80"
+                  ? "bg-accent text-accent-foreground border-accent shadow-[0_0_12px_rgba(124,58,237,0.25)] font-semibold"
+                  : "border-border bg-card/70 text-muted-foreground hover:border-accent/40 hover:text-foreground hover:bg-card"
               }`}
             >
               {cat.title}
