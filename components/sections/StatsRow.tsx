@@ -28,8 +28,8 @@ function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: strin
 }
 
 const statItems = [
-  { value: 10, suffix: "+", label: "Projects Built", sublabel: "" },
-  { label: "Current @ SuperCX", sublabel: "Full Stack Developer" },
+  { value: 10, suffix: "+", label: "Projects", sublabel: "Projects Built" },
+  { label: "Ex-Intern @ SuperCX", sublabel: "Full Stack Developer" },
   { label: "Full Stack + AI", sublabel: "Systems Building" },
   { label: "CS Student", sublabel: "@ VIT Vellore" },
 ];

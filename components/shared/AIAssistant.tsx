@@ -58,7 +58,7 @@ export default function AIAssistant() {
     if (q.includes("supercx")) {
       return {
         sender: "bot",
-        text: "Saad is currently working as a <strong>Full Stack Developer Intern</strong> at <strong>SuperCX Technologies Pvt Ltd</strong> since May 2026. He collaborates on modular frontend widgets and API endpoints using React, Next.js, Node.js, and MongoDB.",
+        text: "Saad interned as a <strong>Full Stack Developer</strong> at <strong>SuperCX</strong> (May 2026 – Jul 2026). He built and shipped production web + mobile features across the stack using React Native, Node.js/Express, MongoDB, and MySQL.",
         isHtml: true
       };
     }

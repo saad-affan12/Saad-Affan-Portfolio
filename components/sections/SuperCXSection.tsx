@@ -5,13 +5,13 @@ import { Briefcase, Calendar, MapPin, Code2, ArrowUpRight, CheckCircle2 } from "
 import TiltCard from "@/components/effects/TiltCard";
 import { useBackgroundState } from "@/components/providers/BackgroundStateProvider";
 
-const TECH_STACK = ["React", "Next.js", "TypeScript", "Node.js", "MongoDB", "GitHub"];
+const TECH_STACK = ["React Native", "Node.js", "Express", "MongoDB", "MySQL", "TypeScript", "Git"];
 
 const RESPONSIBILITIES = [
-  "Spearheaded development of scalable full-stack web applications and user interfaces.",
-  "Engineered robust frontend architectures and modular reusable components with Next.js.",
-  "Optimized API workflows and database queries with Node.js and MongoDB.",
-  "Collaborated with product designers and engineering teams in a fast-paced startup workflow."
+  "Delivered reusable, responsive frontend components adopted across multiple screens/modules.",
+  "Owned API integration and database work spanning both relational (MySQL) and NoSQL (MongoDB) systems.",
+  "Participated in the full SDLC — testing, debugging, deployment prep, and performance tuning — via Git-based code review.",
+  "Built and shipped production web + mobile features across the stack in an agile startup team."
 ];
 
 export default function SuperCXSection() {
@@ -36,17 +36,14 @@ export default function SuperCXSection() {
         {/* Section Header */}
         <div className="mb-10 text-center sm:text-left">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold tracking-wider text-accent uppercase border border-accent/20 dark:shadow-[0_0_12px_rgba(124,58,237,0.2)]">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            Active Work
+            <Briefcase size={12} className="text-accent" />
+            Internship Experience
           </span>
           <h2 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Currently Building @ SuperCX
+            Full Stack Engineering @ SuperCX
           </h2>
           <p className="mt-2 text-sm text-muted-foreground max-w-xl">
-            Contributing to core product development and scalable engineering as a Full Stack Intern.
+            Built and shipped production web + mobile features across the stack inside a collaborative startup engineering team.
           </p>
         </div>
 
@@ -72,7 +69,7 @@ export default function SuperCXSection() {
                       SuperCX Technologies Pvt Ltd
                     </h3>
                     <p className="text-sm font-semibold text-accent/90 mt-0.5">
-                      Full Stack Developer Intern
+                      Full Stack Developer · Internship
                     </p>
                   </div>
                 </div>
@@ -80,17 +77,17 @@ export default function SuperCXSection() {
                 <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground/80 font-mono">
                   <span className="flex items-center gap-1.5">
                     <Calendar size={14} className="text-accent" />
-                    May 2026 – Present
+                    May 2026 – Jul 2026 · 3 mos
                   </span>
                   <span className="hidden sm:inline text-border">•</span>
                   <span className="flex items-center gap-1.5">
                     <MapPin size={14} className="text-accent" />
-                    Bengaluru (Remote/Hybrid)
+                    Bengaluru, Karnataka, India · On-site
                   </span>
                 </div>
 
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Contributing to high-performance product workflows and software systems. Involved in end-to-end frontend refinement, server architecture layout, and production-ready deployments.
+                  Built and shipped production web + mobile features across the stack: React Native components, Node.js/Express REST APIs, and MongoDB/MySQL data layers, inside a collaborative engineering team.
                 </p>
 
                 {/* Key Achievements */}

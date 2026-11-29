@@ -12,12 +12,12 @@ export default function ProfileCard({
   contributions: ContributionsResponse | null;
 }) {
   const personalInfo = useData('hero', { name: '', initials: '', role: '', shortName: '', description: '', tagline: '', image: '', resume: '', github: '', linkedin: '', email: '', instagram: '', location: '', availability: '', birthDate: '', portfolio: '', repo: '' });
-  const education = useData('education', []);
-  const repos = profile?.public_repos ?? 9;
+  const projects = useData('projects', []);
+  const repos = profile?.public_repos ?? 14;
   const totalContributions = contributions?.total
     ? Object.values(contributions.total).reduce((a, b) => a + b, 0)
-    : 172;
-  const cgpa = education[0]?.cgpa ?? "8.11 CGPA";
+    : 719;
+  const projectCount = projects?.length ? `${projects.length}+` : "10+";
 
   return (
     <motion.div
@@ -46,11 +46,16 @@ export default function ProfileCard({
 
         <div className="flex justify-center gap-2">
           <div className="bg-muted rounded-lg px-3 py-2 text-center min-w-[72px]">
-            <div className="text-sm font-bold text-foreground">
-              {typeof cgpa === "string" ? cgpa.replace(" CGPA", "") : cgpa}
-            </div>
+            <motion.div
+              className="text-sm font-bold text-foreground"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              {projectCount}
+            </motion.div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
-              CGPA
+              Projects
             </div>
           </div>
           <div className="bg-muted rounded-lg px-3 py-2 text-center min-w-[72px]">

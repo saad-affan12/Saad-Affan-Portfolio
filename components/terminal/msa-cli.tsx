@@ -103,7 +103,7 @@ export default function MsaCli() {
           "  about      Display profile information",
           "  skills     List technical skills",
           "  projects   Show featured projects",
-          "  supercx    Details about current internship at SuperCX",
+          "  supercx    Details about internship experience at SuperCX",
           "  education  Show education background",
           "  experience Show work experience",
           "  socials    Display social links",
@@ -170,10 +170,12 @@ export default function MsaCli() {
       supercx: {
         output: [
           "SuperCX Technologies Pvt. Ltd.",
-          "  Role: Full Stack Developer Intern",
-          "  Period: May 2026 – Present",
-          "  Tech Stack: React, Next.js, TypeScript, Node.js, MongoDB, GitHub",
-          "  Focus: Spearheaded full-stack startup features and responsive layouts.",
+          "  Role: Full Stack Developer",
+          "  Type: Internship",
+          "  Period: May 2026 – Jul 2026 · 3 mos",
+          "  Location: Bengaluru, Karnataka, India · On-site",
+          "  Tech Stack: React Native, Node.js, Express, MongoDB, MySQL, TypeScript, Git",
+          "  Summary: Built and shipped production web + mobile features across the stack.",
         ],
       },
       education: {
