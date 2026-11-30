@@ -26,8 +26,20 @@ export default function ProfileCard({
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
       className="relative group mx-auto sm:mx-0 max-w-xs sm:max-w-none"
     >
-      <div className="bg-card border border-border rounded-2xl p-6 text-center space-y-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_20px_rgba(124,58,237,0.08)]">
-        <div className="mx-auto size-24 sm:size-28 rounded-full overflow-hidden ring-2 ring-accent/30">
+      <div className="bg-card border border-border rounded-2xl p-6 text-center space-y-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_0_24px_rgba(124,58,237,0.12)] relative overflow-hidden">
+        {/* Holographic specular sweep */}
+        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-r from-transparent via-white/[0.08] dark:via-white/[0.04] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
+
+        {/* Engineer ID badge header */}
+        <div className="flex items-center justify-between text-[9px] font-mono tracking-widest text-slate-400 dark:text-slate-500 uppercase border-b border-border/50 pb-2">
+          <span>ENGINEER_ID // 0x4A1</span>
+          <span className="text-emerald-500 font-semibold flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            LIVE
+          </span>
+        </div>
+
+        <div className="mx-auto size-24 sm:size-28 rounded-full overflow-hidden ring-2 ring-accent/30 relative">
           <img
             src={personalInfo.image}
             alt={personalInfo.name}

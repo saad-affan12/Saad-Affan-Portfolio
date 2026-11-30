@@ -8,6 +8,8 @@ import { useData } from "@/hooks/useData";
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/shared/ThemeToggle";
+import SoundToggle from "@/components/effects/SoundToggle";
+import { playMechanicalClick } from "@/lib/sound";
 import { getLenis } from "@/lib/lenis";
 import MagneticButton from "@/components/effects/MagneticButton";
 export default function TopNavbar() {
@@ -21,6 +23,7 @@ export default function TopNavbar() {
   useEffect(() => setMounted(true), []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    playMechanicalClick();
     if (pathname === "/" && href === "/") {
       const element = document.getElementById("hero");
       if (element) {
@@ -104,6 +107,7 @@ export default function TopNavbar() {
             );
           })}
           <div className="w-px h-4 bg-border" />
+          <SoundToggle />
           <ThemeToggle />
         </div>
       </motion.nav>
@@ -121,6 +125,7 @@ export default function TopNavbar() {
             {personalInfo.initials}
           </Link>
           <div className="flex items-center gap-1.5">
+            {mounted && <SoundToggle />}
             {mounted && <ThemeToggle />}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}

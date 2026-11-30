@@ -12,6 +12,7 @@ import ClientPremiumCursor from "@/components/effects/ClientPremiumCursor";
 import { BackgroundStateProvider } from "@/components/providers/BackgroundStateProvider";
 import SectionRevealObserver from "@/components/effects/SectionRevealObserver";
 import ScrollProgressBar from "@/components/effects/ScrollProgressBar";
+import TelemetryBadge from "@/components/ui/TelemetryBadge";
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,6 +33,7 @@ export default function PortfolioLayout({ children }: { children: React.ReactNod
             </PageTransition>
           </main>
           <Footer />
+          <TelemetryBadge />
           <BottomDock />
         </SmoothScrollProvider>
       </BackgroundStateProvider>

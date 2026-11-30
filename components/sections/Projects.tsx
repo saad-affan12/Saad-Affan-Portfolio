@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight, LayoutGrid, Network } from "lucide-react";
+import { ExternalLink, Github, ArrowUpRight, LayoutGrid, Network, Code2 } from "lucide-react";
 import Link from "next/link";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { useData } from "@/hooks/useData";
 import { fadeInUp, staggerContainer } from "@/lib/utils";
 import TiltCard from "@/components/effects/TiltCard";
 import SystemArchitectureFlow from "@/components/sections/SystemArchitectureFlow";
+import ProjectPayloadModal from "@/components/shared/ProjectPayloadModal";
 
 import { useBackgroundState } from "@/components/providers/BackgroundStateProvider";
 
@@ -23,6 +24,7 @@ export default function Projects() {
   const projects = useData('projects', []);
   const { setActiveDiagram } = useBackgroundState();
   const [viewMode, setViewMode] = useState<"projects" | "architecture">("projects");
+  const [activePayloadProject, setActivePayloadProject] = useState<any | null>(null);
 
   const getDiagramKey = (name: string) => {
     const n = (name || "").toLowerCase();
@@ -186,6 +188,15 @@ export default function Projects() {
                           <Github size={12} />
                           Source
                         </a>
+                        <button
+                          type="button"
+                          onClick={() => setActivePayloadProject(project)}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs font-mono font-medium text-muted-foreground hover:text-accent hover:border-accent/40 hover:bg-accent/5 active:scale-[0.98] transition-all flex-1 sm:flex-none"
+                          title="Inspect API Spec & Architecture"
+                        >
+                          <Code2 size={12} />
+                          Spec
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -216,6 +227,11 @@ export default function Projects() {
       <SystemArchitectureFlow />
     )}
   </div>
+
+  <ProjectPayloadModal
+    project={activePayloadProject}
+    onClose={() => setActivePayloadProject(null)}
+  />
 </section>
   );
 }
