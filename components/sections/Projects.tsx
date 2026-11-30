@@ -1,12 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ExternalLink, Github, ArrowUpRight, LayoutGrid, Network } from "lucide-react";
 import Link from "next/link";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { useData } from "@/hooks/useData";
 import { fadeInUp, staggerContainer } from "@/lib/utils";
 import TiltCard from "@/components/effects/TiltCard";
+import SystemArchitectureFlow from "@/components/sections/SystemArchitectureFlow";
 
 import { useBackgroundState } from "@/components/providers/BackgroundStateProvider";
 
@@ -20,6 +22,7 @@ const projectColors = [
 export default function Projects() {
   const projects = useData('projects', []);
   const { setActiveDiagram } = useBackgroundState();
+  const [viewMode, setViewMode] = useState<"projects" | "architecture">("projects");
 
   const getDiagramKey = (name: string) => {
     const n = (name || "").toLowerCase();
@@ -39,13 +42,44 @@ export default function Projects() {
           description="Real-world projects built with focus on performance, architecture, and clean design."
         />
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6"
-        >
+        {/* View Mode Toggle */}
+        <div className="mt-8 flex justify-center">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full border border-slate-300 dark:border-white/10 bg-slate-100/90 dark:bg-white/[0.04] backdrop-blur-md">
+            <button
+              onClick={() => setViewMode("projects")}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                viewMode === "projects"
+                  ? "bg-accent text-white shadow-sm font-semibold"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              Featured Projects ({projects.length})
+            </button>
+            <button
+              onClick={() => setViewMode("architecture")}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+                viewMode === "architecture"
+                  ? "bg-accent text-white shadow-sm font-semibold"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
+              <Network className="w-3.5 h-3.5" />
+              <span>System Topology</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            </button>
+          </div>
+        </div>
+
+        {viewMode === "projects" ? (
+          <>
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
           {projects.map((project, index) => {
             const initials = (project.name || "").split(" ").map((w) => w ? w[0] : "").join("").slice(0, 3);
             const isFeatured = index === 0;
@@ -177,7 +211,11 @@ export default function Projects() {
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </motion.div>
-      </div>
-    </section>
+      </>
+    ) : (
+      <SystemArchitectureFlow />
+    )}
+  </div>
+</section>
   );
 }
