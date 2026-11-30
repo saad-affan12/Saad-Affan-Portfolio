@@ -75,12 +75,94 @@ export default function Projects() {
 
         {viewMode === "projects" ? (
           <>
+            {/* Mobile Horizontal Snap Carousel */}
+            <div className="md:hidden mt-8">
+              <div className="flex items-center justify-between text-xs text-muted-foreground mb-3 px-1">
+                <span className="font-mono text-[11px] text-accent font-semibold tracking-wider">SWIPE_TO_EXPLORE ➔</span>
+                <span className="font-mono text-[10px] text-slate-400">{projects.length} PROJECTS</span>
+              </div>
+              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-none pb-4 -mx-4 px-4">
+                {projects.map((project, index) => (
+                  <div
+                    key={`mobile-${project.name}`}
+                    className="snap-center shrink-0 w-[85vw] max-w-[340px] rounded-2xl border border-border bg-card/90 backdrop-blur-md overflow-hidden shadow-lg flex flex-col"
+                  >
+                    <div className="relative aspect-video w-full overflow-hidden bg-card">
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={project.name}
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <div className="size-full flex items-center justify-center bg-accent/10 text-accent font-bold text-2xl font-mono">
+                          {project.name.slice(0, 3)}
+                        </div>
+                      )}
+                      <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono text-white">
+                        0{index + 1}
+                      </div>
+                    </div>
+
+                    <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                      <div>
+                        <h3 className="font-bold text-base text-foreground line-clamp-1">
+                          {project.name}
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2 leading-relaxed">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1">
+                        {(project.tags || []).slice(0, 3).map((tag: string) => (
+                          <span
+                            key={tag}
+                            className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-accent/10 text-accent border border-accent/15"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-1.5 pt-2 border-t border-border/60">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="flex-1 py-2 px-3 rounded-lg bg-accent text-white text-xs font-semibold text-center active:scale-95 transition-all"
+                        >
+                          Details
+                        </Link>
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="py-2 px-3 rounded-lg border border-border text-foreground text-xs font-medium text-center active:scale-95 transition-all"
+                          >
+                            Live
+                          </a>
+                        )}
+                        <button
+                          onClick={() => setActivePayloadProject(project)}
+                          className="py-2 px-3 rounded-lg border border-border text-muted-foreground hover:text-accent text-xs font-mono text-center active:scale-95 transition-all"
+                          title="API Spec"
+                        >
+                          Spec
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop 2-Column Grid */}
             <motion.div
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
-              className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6"
+              className="mt-14 hidden md:grid md:grid-cols-2 gap-6"
             >
           {projects.map((project, index) => {
             const initials = (project.name || "").split(" ").map((w) => w ? w[0] : "").join("").slice(0, 3);

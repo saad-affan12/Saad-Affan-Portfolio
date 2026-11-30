@@ -52,22 +52,30 @@ export default function TelemetryBadge() {
       </div>
 
       {/* Popover on hover */}
-      <div className="absolute bottom-full left-0 mb-2 hidden group-hover:flex flex-col gap-1 p-3 rounded-xl border border-slate-300 dark:border-white/10 bg-white/95 dark:bg-[#07050e]/95 backdrop-blur-xl shadow-2xl text-[10px] font-mono min-w-[210px] pointer-events-none transition-all">
+      <div className="absolute bottom-full left-0 mb-2 hidden group-hover:flex flex-col gap-1.5 p-3.5 rounded-xl border border-slate-300 dark:border-white/10 bg-white/95 dark:bg-[#07050e]/95 backdrop-blur-xl shadow-2xl text-[10px] font-mono min-w-[240px] pointer-events-none transition-all">
         <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 pb-1.5 border-b border-slate-200 dark:border-white/10">
-          <span>HOST_DIAGNOSTICS</span>
-          <span className="text-accent font-semibold">ONLINE</span>
+          <span>KERNEL_METRICS</span>
+          <span className="text-accent font-semibold">NOMINAL</span>
         </div>
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-slate-600 dark:text-slate-400">Current Base</span>
-          <span className="font-semibold text-slate-800 dark:text-slate-200">Bengaluru, KA</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-slate-600 dark:text-slate-400">Affiliation</span>
-          <span className="font-semibold text-slate-800 dark:text-slate-200">VIT Vellore // SuperCX</span>
+        <div className="flex items-center justify-between pt-0.5">
+          <span className="text-slate-600 dark:text-slate-400">Core Focus</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">AI Systems & Pipelines</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-slate-600 dark:text-slate-400">Framework</span>
-          <span className="font-semibold text-slate-800 dark:text-slate-200">Next.js 15.5 • React 19</span>
+          <span className="text-slate-600 dark:text-slate-400">Edge Region</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">asia-south1 (BLR)</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-slate-600 dark:text-slate-400">Track Record</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">Ex-Full Stack @ SuperCX</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-slate-600 dark:text-slate-400">Academic Node</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-200">CS // VIT Vellore</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-slate-600 dark:text-slate-400">Live Uptime</span>
+          <span className="font-semibold text-emerald-500">99.98% • Optimal</span>
         </div>
       </div>
     </aside>

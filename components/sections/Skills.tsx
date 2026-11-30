@@ -77,10 +77,27 @@ export default function Skills() {
         </motion.div>
 
         {activeCategory === "all" ? (
-          <div
-            key="marquee"
-            className="marquee-container mt-8 space-y-4 relative w-full overflow-hidden"
-          >
+          <>
+            {/* Mobile Clean Skills Grid */}
+            <div className="md:hidden mt-6 grid grid-cols-2 gap-2">
+              {filteredItems.slice(0, 16).map((item) => (
+                <div
+                  key={`mobile-skill-${item}`}
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0c0a14]/80 backdrop-blur-md shadow-sm"
+                >
+                  <SkillBrandIcon name={item} size={18} />
+                  <span className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Marquee */}
+            <div
+              key="marquee"
+              className="hidden md:block marquee-container mt-8 space-y-4 relative w-full overflow-hidden"
+            >
             {/* Edge Gradients for Fading Effect */}
             <div className="absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
             <div className="absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
@@ -129,6 +146,7 @@ export default function Skills() {
               </div>
             )}
           </div>
+          </>
         ) : (
           <motion.div
             key="grid"

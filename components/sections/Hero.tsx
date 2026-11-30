@@ -9,6 +9,7 @@ import SocialLinks from "@/components/shared/SocialLinks";
 import HeroStatusBadge from "@/components/ui/HeroStatusBadge";
 import ProfileCard from "@/components/ui/ProfileCard";
 import StatsRow from "@/components/sections/StatsRow";
+import MobileHero from "@/components/sections/MobileHero";
 import { useData } from "@/hooks/useData";
 import { fadeInUp, staggerContainer, scaleIn, cinematicEase } from "@/lib/utils";
 import type { GitHubProfile, ContributionsResponse } from "@/lib/github";
@@ -139,8 +140,10 @@ export default function Hero({
   }, [personalInfo.birthDate]);
 
   return (
-    <section id="hero" className="relative min-h-[90dvh] flex items-center overflow-hidden">
-      <div className="w-full cinematic-container">
+    <section id="hero" className="relative min-h-[90dvh] flex flex-col justify-center overflow-hidden">
+      <MobileHero profile={profile} contributions={contributions} />
+
+      <div className="w-full cinematic-container hidden md:block">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
