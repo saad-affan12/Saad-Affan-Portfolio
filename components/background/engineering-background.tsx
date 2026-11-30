@@ -62,6 +62,11 @@ export default function EngineeringBackground({ isDark = true }: EngineeringBack
 
   // requestAnimationFrame render loop
   useEffect(() => {
+    // Only run continuous RAF and 3D transformations on desktop/fine-pointer screens to ensure 100% lag-free 60-120fps mobile performance
+    if (typeof window !== "undefined" && (window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches)) {
+      return;
+    }
+
     let animationId: number;
     let time = 0;
 
@@ -239,10 +244,10 @@ export default function EngineeringBackground({ isDark = true }: EngineeringBack
       />
 
       {/* ----------------------------------------------------
-          LAYER 1: ANIMATED GRADIENT MESH
+          LAYER 1: ANIMATED GRADIENT MESH (Desktop Only)
           ---------------------------------------------------- */}
       <div
-        className={`absolute inset-0 overflow-hidden filter blur-[120px] will-change-transform transition-all duration-500 ${
+        className={`hidden md:block absolute inset-0 overflow-hidden filter blur-[120px] will-change-transform transition-all duration-500 ${
           isDark
             ? "opacity-20 mix-blend-screen"
             : "opacity-35 mix-blend-multiply"
@@ -284,63 +289,65 @@ export default function EngineeringBackground({ isDark = true }: EngineeringBack
         className={`absolute inset-0 bg-[size:60px_60px] pointer-events-none transition-opacity duration-500 ${
           isDark
             ? "opacity-[0.035] bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]"
-            : "opacity-[0.45] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
+            : "opacity-[0.10] md:opacity-[0.35] bg-[linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)]"
         }`}
       />
 
       {/* ----------------------------------------------------
-          LAYER 4: AMBIENT DATA HIGHWAYS & LIGHT BEAMS
+          LAYER 4: AMBIENT DATA HIGHWAYS & LIGHT BEAMS (Desktop Only)
           ---------------------------------------------------- */}
-      {/* Vertical Highway 1 */}
-      <div
-        className={`absolute top-0 left-[25vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
-          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
-        }`}
-      >
+      <div className="hidden md:block pointer-events-none">
+        {/* Vertical Highway 1 */}
         <div
-          ref={beamV1Ref}
-          className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
-            isDark
-              ? "bg-gradient-to-b from-transparent via-[#7C3AED]/40 to-transparent"
-              : "bg-gradient-to-b from-transparent via-[#6366f1]/50 to-transparent"
+          className={`absolute top-0 left-[25vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
+            isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
           }`}
-        />
-      </div>
-      {/* Vertical Highway 2 */}
-      <div
-        className={`absolute top-0 left-[75vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
-          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
-        }`}
-      >
+        >
+          <div
+            ref={beamV1Ref}
+            className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
+              isDark
+                ? "bg-gradient-to-b from-transparent via-[#7C3AED]/40 to-transparent"
+                : "bg-gradient-to-b from-transparent via-[#6366f1]/50 to-transparent"
+            }`}
+          />
+        </div>
+        {/* Vertical Highway 2 */}
         <div
-          ref={beamV2Ref}
-          className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
-            isDark
-              ? "bg-gradient-to-b from-transparent via-[#8b5cf6]/40 to-transparent"
-              : "bg-gradient-to-b from-transparent via-[#3b82f6]/50 to-transparent"
+          className={`absolute top-0 left-[75vw] w-[1px] h-full pointer-events-none transition-colors duration-500 ${
+            isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
           }`}
-        />
-      </div>
-      {/* Horizontal Highway 1 */}
-      <div
-        className={`absolute top-[35vh] left-0 w-full h-[1px] pointer-events-none transition-colors duration-500 ${
-          isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
-        }`}
-      >
+        >
+          <div
+            ref={beamV2Ref}
+            className={`absolute left-1/2 -translate-x-1/2 w-[3px] h-[80px] ${
+              isDark
+                ? "bg-gradient-to-b from-transparent via-[#8b5cf6]/40 to-transparent"
+                : "bg-gradient-to-b from-transparent via-[#3b82f6]/50 to-transparent"
+            }`}
+          />
+        </div>
+        {/* Horizontal Highway 1 */}
         <div
-          ref={beamH1Ref}
-          className={`absolute top-1/2 -translate-y-1/2 w-[80px] h-[3px] ${
-            isDark
-              ? "bg-gradient-to-r from-transparent via-[#7C3AED]/40 to-transparent"
-              : "bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent"
+          className={`absolute top-[35vh] left-0 w-full h-[1px] pointer-events-none transition-colors duration-500 ${
+            isDark ? "bg-white/[0.015]" : "bg-slate-900/[0.04]"
           }`}
-        />
+        >
+          <div
+            ref={beamH1Ref}
+            className={`absolute top-1/2 -translate-y-1/2 w-[80px] h-[3px] ${
+              isDark
+                ? "bg-gradient-to-r from-transparent via-[#7C3AED]/40 to-transparent"
+                : "bg-gradient-to-r from-transparent via-[#6366f1]/50 to-transparent"
+            }`}
+          />
+        </div>
       </div>
 
       {/* ----------------------------------------------------
-          LAYER 2 & 3: GLASSMORPHISM FLOATING PANELS & HOLOGRAPHIC SHEETS
+          LAYER 2 & 3: GLASSMORPHISM FLOATING PANELS & HOLOGRAPHIC SHEETS (Desktop Only)
           ---------------------------------------------------- */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden preserve-3d">
+      <div className="hidden md:block absolute inset-0 pointer-events-none overflow-hidden preserve-3d">
         
         {/* Panel 1: Hero area top-left */}
         <div

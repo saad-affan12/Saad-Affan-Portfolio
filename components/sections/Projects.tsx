@@ -85,7 +85,7 @@ export default function Projects() {
                 {projects.map((project, index) => (
                   <div
                     key={`mobile-${project.name}`}
-                    className="snap-center shrink-0 w-[85vw] max-w-[340px] rounded-2xl border border-border bg-card/90 backdrop-blur-md overflow-hidden shadow-lg flex flex-col"
+                    className="snap-center shrink-0 w-[85vw] max-w-[340px] rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-card shadow-lg overflow-hidden flex flex-col"
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-card">
                       {project.image ? (

@@ -66,7 +66,7 @@ export default function MobileHero({
   return (
     <div className="block md:hidden pt-20 pb-8 px-4 w-full">
       {/* Top Identity Card */}
-      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-card/90 backdrop-blur-xl p-5 shadow-lg">
+      <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-card/95 shadow-md p-5">
         {/* Header row: Avatar + Name + Live Badge */}
         <div className="flex items-center gap-4">
           <div className="relative shrink-0">
@@ -119,15 +119,15 @@ export default function MobileHero({
           <Briefcase className="w-3.5 h-3.5 text-accent" />
           <span className="font-bold text-slate-900 dark:text-white">Ex-Intern @ SuperCX</span>
         </div>
-        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-xs">
+        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-card/90 text-xs shadow-xs">
           <GraduationCap className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
           <span className="font-medium text-slate-700 dark:text-slate-300">CS @ VIT Vellore</span>
         </div>
-        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-xs">
+        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-card/90 text-xs shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
           <span className="font-medium text-slate-700 dark:text-slate-300">10+ Projects</span>
         </div>
-        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/[0.03] text-xs">
+        <div className="snap-start shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-card/90 text-xs shadow-xs">
           <FolderGit2 className="w-3.5 h-3.5 text-indigo-400" />
           <span className="font-medium text-slate-700 dark:text-slate-300">{repos} Repos • {totalContributions} Contribs</span>
         </div>
